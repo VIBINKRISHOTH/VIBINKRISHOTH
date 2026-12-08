@@ -34,7 +34,7 @@ stateDiagram-v2
 ```
 
 - **Non-blocking state machine** with simultaneous multi-motor homing (NEMA23, linear-actuator NEMA17, tilt NEMA17)
-- Moved from a super-loop to **FreeRTOS (CMSIS-RTOS v2)**: 4 tasks, event flags and a message queue
+- Moved from a super-loop to **FreeRTOS **: 4 tasks, event flags and a message queue
 - Stepper driver bring-up on **DRV8825, A4988 and TB6600**: current limiting, coil wiring, STEP pulse verification
 - Reed-switch sensing (active-LOW with pull-ups), microsecond delays on **TIM2**, PWM on **TIM1**
 - Safety and security features designed into the hardware
@@ -54,8 +54,8 @@ stateDiagram-v2
 
 | Register | Contents |
 |---|---|
-| `MCU` | STM32 (CubeMX / HAL), ESP32 |
-| `RTOS` | FreeRTOS, CMSIS-RTOS v2, tasks, queues, event flags |
+| `MCU` | STM32 (CubeMX / HAL), ESP32 , Raspberry pico , arduino |
+| `RTOS` | FreeRTOS, scheduler , tasks, queues, event flags |
 | `PERIPH` | TIM PWM, USART, GPIO, timer-based delays, reed switches |
 | `MOTION` | NEMA17 / NEMA23 steppers, DRV8825, A4988, TB6600, homing logic |
 | `DISPLAY` | ILI9341 TFT, capacitive touch with GT911 |
