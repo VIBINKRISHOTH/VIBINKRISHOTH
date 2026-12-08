@@ -109,6 +109,6 @@ int main(void)
 
 *Open to embedded roles, collaborations and hardware conversations.*
 
-![Profile views](https://komarev.com/ghpvc/?username=VIBINKRISHOTH&label=PROFILE%20VIEWS&color=03234B&style=flat-square)
+![Visitors](https://komarev.com/ghpvc/?username=VIBINKRISHOTH&label=VISITORS&color=39ff88&labelColor=0a0f1c&style=for-the-badge)
 
 </div>
