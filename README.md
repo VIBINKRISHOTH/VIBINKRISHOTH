@@ -1,18 +1,24 @@
-# 🫓 Smart Roti Maker: firmware design showcase
+<div align="center">
 
-An automated roti-making machine controlled by an **STM32G0** microcontroller (real-time control) and an **ESP32** (display and connectivity), linked over **UART**.
+<img src="assets/header.svg" alt="VIBINKRISHOTH - Embedded Systems Engineer" width="100%"/>
 
-> **Note:** this machine was built as part of my professional work. The production source code, schematics and company-specific details are proprietary and are **not** published here. This repo documents the **architecture and engineering approach**. The code in `examples/` is a small, generic example written from scratch for illustration.
+![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![C](https://img.shields.io/badge/Embedded_C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![FreeRTOS](https://img.shields.io/badge/FreeRTOS-3E8E41?style=for-the-badge)
+![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=for-the-badge&logo=kicad&logoColor=white)
+![Altium](https://img.shields.io/badge/Altium_Designer-F5A800?style=for-the-badge)
+![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge)
 
-**My role:** embedded firmware, motor control, hardware bring-up.
+<img src="assets/terminal.svg" alt="terminal" width="100%"/>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
-## System overview
+</div>
 
-![Roti maker system overview](docs/system_overview.svg)
+## ⚙️ Flagship build: the Roti Machine
 
-## Process sequence
+An automated roti-making machine. An **STM32F103C8** runs the real-time control, and an **ESP32** handles the connected side over **USART1**.
 
 ```mermaid
 stateDiagram-v2
@@ -27,31 +33,82 @@ stateDiagram-v2
     Return --> [*]: roti done
 ```
 
-## Firmware design decisions
+- **Non-blocking state machine** with simultaneous multi-motor homing (NEMA23, linear-actuator NEMA17, tilt NEMA17)
+- Moved from a super-loop to **FreeRTOS**: 4 tasks, event flags and a message queue
+- Stepper driver bring-up on **DRV8825, A4988 and TB6600**: current limiting, coil wiring, STEP pulse verification
+- Reed-switch sensing (active-LOW with pull-ups), microsecond delays on **TIM2**, PWM on **TIM1**
+- Safety and security features designed into the hardware
+- Debugged from schematic review down to pin assignments across modular driver files
 
-| Problem | Approach |
+<div align="center">
+
+<img src="assets/stepper.svg" alt="stepper motor animation" width="49%"/> <img src="assets/pwm.svg" alt="PWM animation" width="49%"/>
+
+<img src="assets/uart.svg" alt="UART frame animation" width="100%"/>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
+</div>
+
+## 🧠 Register map (skills)
+
+| Register | Contents |
 |---|---|
-| Several motors must home at the same time without blocking | Non-blocking state machine with per-axis state and microsecond timing |
-| Super-loop became hard to extend and reason about | Moved to **FreeRTOS (CMSIS-RTOS v2)**: 4 tasks, event flags, a message queue |
-| Keeping the controller and the UI/connectivity side separate | Dedicated UART link between the STM32 and the ESP32 |
-| Detecting end positions | Reed switches read as active-LOW with pull-ups |
-| Wrong motor current or wiring on stepper drivers | Systematic bring-up: current-limit calculation, coil wiring check, STEP pulse verification |
-| Pin conflicts and build errors across driver files | Schematic-driven pin assignment review and modular driver layout |
+| `MCU` | STM32 (CubeMX / HAL), ESP32, Raspberry Pi Pico, Arduino |
+| `RTOS` | FreeRTOS, scheduler, tasks, queues, event flags |
+| `PERIPH` | TIM PWM, USART, GPIO, timer-based delays, reed switches |
+| `MOTION` | NEMA17 / NEMA23 steppers, DRV8825, A4988, TB6600, homing logic |
+| `DISPLAY` | ILI9341 TFT, capacitive touch with GT911 |
+| `PCB` | KiCad (learning), Altium Designer, DRC and ECO workflows |
+| `TOOLS` | MATLAB, schematic review, hardware bring-up |
 
-## What I learned
+## 🔬 Builds and experiments
 
-- A non-blocking design is much easier to debug than delays scattered through the code.
-- RTOS primitives (event flags, queues) keep modules decoupled, but only if task responsibilities are drawn clearly first.
-- Most "firmware bugs" in motor control turn out to be wiring, current limit or pin-assignment issues. Verify the hardware first.
+| Project | What it is | Status |
+|---|---|---|
+| **Roti machine firmware** | STM32 + ESP32, FreeRTOS, multi-motor control | 🟠 in progress |
+| **Universal controller board** | One plug-and-play KiCad PCB for all my cooking bots | 🟠 in progress |
+| **ESP32 + ILI9341 touchscreen login** | TFT touchscreen login application | 🟢 built |
+| **Real-time temperature monitor** | MATLAB simulation of live sensor monitoring | 🟢 built |
+| **EL817 optocoupler board** | Altium PCB with DRC and ECO sync debugging | 🟢 done |
 
-## Repo contents
+<div align="center">
 
-```text
-README.md                         this overview
-docs/system_overview.svg          high-level system diagram
-examples/homing_state_machine.c   generic non-blocking multi-axis homing example
+<img src="assets/divider.svg" width="100%" alt=""/>
+
+</div>
+
+## 🔁 main()
+
+```c
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+
+    while (1) {
+        read_datasheet();
+        build();
+        break_it();
+        probe_the_pins();   // scope in one hand, schematic in the other
+        fix_it();
+        ship();
+    }
+}
 ```
 
-## Status
+## 📡 Pinout (contact)
 
-Delivered as part of my professional work. This repo is a portfolio write-up.
+| Pin | Signal |
+|---|---|
+| `PA0` | 📧 [vibinkrish01@gmail.com](mailto:vibinkrish01@gmail.com) |
+| `PA1` | 💼 [linkedin.com/in/vibinkrishoth-r](https://www.linkedin.com/in/vibinkrishoth-r/) |
+| `PA2` | 🐙 [github.com/VIBINKRISHOTH](https://github.com/VIBINKRISHOTH) |
+
+<div align="center">
+
+*Open to embedded roles, collaborations and hardware conversations.*
+
+![Visitors](https://komarev.com/ghpvc/?username=VIBINKRISHOTH&label=VISITORS&color=39ff88&labelColor=0a0f1c&style=for-the-badge)
+
+</div>
