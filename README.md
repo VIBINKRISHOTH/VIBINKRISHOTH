@@ -18,20 +18,15 @@
 
 ## ⚙️ Flagship build: the Roti Machine
 
-An automated roti-making machine. An **STM32F103C8** runs the real-time control, and an **ESP32** handles the connected side over **USART1**.
+An automated roti-making machine. An **STM32G0** runs the real-time control, and an **ESP32** handles the display and connectivity over **UART**.
 
-```mermaid
-stateDiagram-v2
-    [*] --> Homing: power on
-    Homing --> Flour: all axes homed
-    Flour --> WaterOil
-    WaterOil --> Mixer
-    Mixer --> Tilt
-    Tilt --> Linear
-    Linear --> Presser
-    Presser --> Return
-    Return --> [*]: roti done
-```
+| At a glance | |
+|---|---|
+| 🎯 **My role** | Embedded firmware, motor control, hardware bring-up |
+| 🧠 **Controller** | STM32G0 running FreeRTOS |
+| 🔗 **Connectivity** | ESP32 over UART |
+| 🔧 **Motion** | Stepper and DC motor drivers, multi-axis homing |
+| 📖 **Deep dive** | [Design write-up on GitHub →](https://github.com/VIBINKRISHOTH/smart-roti-maker) |
 
 - **Non-blocking state machine** with simultaneous multi-motor homing (NEMA23, linear-actuator NEMA17, tilt NEMA17)
 - Moved from a super-loop to **FreeRTOS**: 4 tasks, event flags and a message queue
